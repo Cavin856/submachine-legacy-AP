@@ -28,13 +28,13 @@ s1_item_table: Dict[str, ItemData] = {
 }
 
 s0_item_table: Dict[str, ItemData] = {
-    ItemNames.s0_plate:                 ItemData(   0, 1, False, ItemClassification.filler),
-    ItemNames.s0_tongue_1:              ItemData(   1, 1, False),
-    ItemNames.s0_tongue_2:              ItemData(   2, 1, False),
-    ItemNames.s0_lighter:               ItemData(   3, 1, True),
-    ItemNames.s0_key_1:                 ItemData(   4, 1, False, ItemClassification.filler),
-    ItemNames.s0_key_2:                 ItemData(   5, 1, False, ItemClassification.filler),
-    ItemNames.s0_key_3:                 ItemData(   6, 1, False, ItemClassification.filler),
+    ItemNames.s0_plate:                 ItemData(   1, 1, False, ItemClassification.filler),
+    ItemNames.s0_tongue_1:              ItemData(   2, 1, False),
+    ItemNames.s0_tongue_2:              ItemData(   3, 1, False),
+    ItemNames.s0_lighter:               ItemData(   4, 1, True),
+    ItemNames.s0_key_1:                 ItemData(   5, 1, False, ItemClassification.filler),
+    ItemNames.s0_key_2:                 ItemData(   6, 1, False, ItemClassification.filler),
+    ItemNames.s0_key_3:                 ItemData(   7, 1, False, ItemClassification.filler),
 }
 
 s2_item_table: Dict[str, ItemData] = {

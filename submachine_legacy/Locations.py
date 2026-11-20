@@ -48,14 +48,14 @@ s1_location_table: Dict[str, LocationData] = {
 }
 
 s0_location_table: Dict[str, LocationData] = {
-    LocationNames.s0_plate:                 LocationData(   0,   17, "rg_s0_inside_2", {}),
-    LocationNames.s0_tongue_1:              LocationData(   1,    2, "rg_s0_outside", {}),
-    LocationNames.s0_tongue_2:              LocationData(   2,    3, "rg_s0_outside", {}),
-    LocationNames.s0_lighter:               LocationData(   3,    5, "rg_s0_inside_1", {}),
-    LocationNames.s0_key_1:                 LocationData(   4,   18, "rg_s0_inside_2", {}),
-    LocationNames.s0_key_2:                 LocationData(   5,   19, "rg_s0_inside_2", {}),
-    LocationNames.s0_key_3:                 LocationData(   6,   17, "rg_s0_inside_2", {}),
-    #LocationNames.s0_monolith:              LocationData(   7, 2443, "rg_s0_monolith", {}),
+    LocationNames.s0_plate:                 LocationData(   1,   17, "rg_s0_inside_2", {}),
+    LocationNames.s0_tongue_1:              LocationData(   2,    2, "rg_s0_outside", {}),
+    LocationNames.s0_tongue_2:              LocationData(   3,    3, "rg_s0_outside", {}),
+    LocationNames.s0_lighter:               LocationData(   4,    5, "rg_s0_inside_1", {}),
+    LocationNames.s0_key_1:                 LocationData(   5,   18, "rg_s0_inside_2", {}),
+    LocationNames.s0_key_2:                 LocationData(   6,   19, "rg_s0_inside_2", {}),
+    LocationNames.s0_key_3:                 LocationData(   7,   17, "rg_s0_inside_2", {}),
+    #LocationNames.s0_monolith:              LocationData(   8, 2443, "rg_s0_monolith", {}),
 }
 
 s2_location_table: Dict[str, LocationData] = {
