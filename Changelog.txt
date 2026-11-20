@@ -1,0 +1,16 @@
+0.1.0 (Major changes from vanilla)
+	
+	New:
+		When launching the game, you will be prompted to load or create a profile
+			Each profile has its own unique save directory
+		s1, s2, and s0 (Ruin) are implemented
+			Playing any other chapter will throw errors
+		Completing s2 goals
+		Picking up items will send checks
+		Receiving items will deposit them in the appropriate inventory
+	
+	Change:
+		You can no longer close the game inside of a chapter
+			This is to prevent accidental closes while frequently switching chapters
+		You can no longer delete save data ingame
+			Allowing this would cause softlocks from deleting received items that you can't get back
