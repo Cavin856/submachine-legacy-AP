@@ -4,13 +4,11 @@ from BaseClasses import Region, Item, MultiWorld, CollectionState, ItemClassific
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
-from .Items import SubLegacyItem, ch_to_item_table, item_id_table
+from .Items import SubLegacyItem, ch_to_item_table, full_item_table, item_id_table
 from .Locations import SubLegacyLocation, ch_to_loc_table, location_id_table
-from .Regions import SubLegacyRegion, region_table
+from .Regions import SubLegacyRegion, ch_to_reg_table
 from .Options import SubLegacyOptions
 from . import ItemNames, LocationNames
-
-enabled_chapters = ["s0", "s1", "s2"] # temp var for testing, this will be in options eventually
 
 class SubLegacyWebWorld(WebWorld):
     theme = "stone"
@@ -37,22 +35,39 @@ class SubLegacyWorld(World):
         return change
 
     def generate_early(self):
-        return
-        #if condition
-        #    raise OptionError("ERROR: OPTION is invalid")
+        for goal in self.options.goal_chapters:
+            if goal not in self.options.enabled_chapters:
+                raise OptionError(f"{goal} is goal chapter but not enabled")
     
     
-    def create_item(self, item, item_data) -> SubLegacyItem:
-        return SubLegacyItem(name = item, classification = item_data.type, code = item_data.item_id, player = self.player)
+    def create_item(self, item_name: str) -> SubLegacyItem:
+        item_data = full_item_table.get(item_name)
+        match item_data.type:
+            case "secret":
+                if True: #if monoliths are false
+                    classification = ItemClassification.filler
+                else:
+                    classification = ItemClassification.progression
+            case "note":
+                classification = ItemClassification.filler
+            case "lore":
+                classification = ItemClassification.filler
+            case _:
+                classification = ItemClassification.progression
+        return SubLegacyItem(name = item_name, classification = classification, code = item_data.item_id, player = self.player)
 
     def create_items(self) -> None:
         item_pool: list[SubLegacyItem] = []
-        for chapter in enabled_chapters:
+        for chapter in self.options.enabled_chapters:
             item_table = ch_to_item_table[chapter]
-            for item, item_data in item_table.items():
+            for item_name, item_data in item_table.items():
                 i = 0
                 while i < item_data.quantity:
-                    item_pool.append(self.create_item(item, item_data))
+                    item = self.create_item(item_name)
+                    if item_data.type == "code":
+                        self.multiworld.push_precollected(item)
+                    else:
+                        item_pool.append(item)
                     i += 1
                 # need to factor in starting inventory: if name not in self.options.start_inventory or something
                 # need to track filler items, etc
@@ -63,9 +78,19 @@ class SubLegacyWorld(World):
         
     def create_regions(self) -> None:
         self.multiworld.regions.append(Region("Menu", self.player, self.multiworld))
-        for reg_name in region_table:
+        reg_pool: dict = {}
+        for chapter in self.options.enabled_chapters:
+            reg_table = ch_to_reg_table[chapter]
+            for reg, reg_data in reg_table.items():
+                if reg_data.monolith == True: # and if options.enable_monoliths = False
+                    continue
+                reg_pool.update({reg: reg_data})
+        
+        for reg_name in reg_pool:
             self.multiworld.regions.append(Region(reg_name, self.player, self.multiworld))
-        for reg_name, reg_data in region_table.items():
+            #print(reg_name)
+        
+        for reg_name, reg_data in reg_pool.items():
             child = self.multiworld.get_region(reg_name, self.player)
             parent = self.multiworld.get_region(reg_data.parent, self.player)
             rule = lambda state, r = reg_data.rule: state.has_all_counts(r, self.player)
@@ -73,12 +98,11 @@ class SubLegacyWorld(World):
                 rule = None
             parent.connect(child, rule = rule)
         
-        for chapter in enabled_chapters:
+        for chapter in self.options.enabled_chapters:
             loc_table = ch_to_loc_table[chapter]
             for loc_name, loc_data in loc_table.items():
                 region = self.multiworld.get_region(loc_data.region, self.player)
                 region.add_locations({loc_name: loc_data.loc_id}, SubLegacyLocation)
-    
     
     
     def set_rules(self) -> None:
@@ -90,4 +114,6 @@ class SubLegacyWorld(World):
 
     def fill_slot_data(self):
         return {
+            "enabled_chapters": self.options.enabled_chapters.value,
+            "goal_chapters": self.options.goal_chapters.value,
         }

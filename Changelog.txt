@@ -1,3 +1,34 @@
+0.2.0
+	New:
+		Implemented Chapter 4
+			Transporter codes are currently vanilla, future updates will randomize codes and add items for them
+			You're expected to know all of the coordinates already, provided here for convenience:
+				001, 104, 690, 529, 462, 770, 800, 043, 551, 452,
+			Also, once you have the empty coil, you can charge, drain, and use it elsewhere freely
+		Implemented Enabled_Chapters and Goal_Chapters yaml options
+	
+	Change:
+		Any chapter can goal now
+		Clearing a chapter now sends you to the chapter menu
+		You can no longer select chapters that aren't implemented or enabled
+			These chapters will be dimmed out on the chapter select
+		Picking up a note item no longer brings up the vanilla note
+		You no longer need to pick up the printer note item to use the transporter in chapter 4
+	
+	Fix:
+		AP Unit Tests now pass
+		Receiving items on the chapter menu no longer crashes
+		Connecting to AP multiple times no longer duplicates your items
+		Fixed other misc issues with item syncing
+
+
+
+0.1.1
+	Fix:
+		There are no longer items/locations with ID 0 (these are reserved by core AP)
+
+
+
 0.1.0 (Major changes from vanilla)
 	
 	New:
