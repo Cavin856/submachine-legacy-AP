@@ -1,4 +1,4 @@
-# Submachine-Legacy-AP v0.1.0
+# Submachine-Legacy-AP v0.2.0
 Archipelago implementation for Submachine Legacy  
 The game internally use notation referencing the old flash game names for each of the chapters, thus, most of the APWorld code does too  
 s1-s10 refers to Chapters 1-10  
@@ -24,7 +24,7 @@ Once you click "enter", you cannot change your profile without first closing the
 
 # Randomization
 The following chapters are currently implemented:  
-s0, s1, s2  
+s0, s1, s2, s4  
 Every inventory item you can pick up is a check, with those same inventory items being your items you can receive  
 
 # Conclusion
